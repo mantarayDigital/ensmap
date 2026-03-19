@@ -1,26 +1,69 @@
 @import "tailwindcss";
 
+/* ── NS Design System Tokens ── */
+/* Source of truth: ens_graph_ns_fixed.html + NS.com */
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
+  --bg-primary: #1e1e24;
+  --bg-surface: #131316;
+  --bg-card: #27272e;
+  --bg-card-hover: #32323a;
+  --bg-header: #ffffff;
+  --border: #3F3F46;
+  --border-light: #e5e7eb;
+  --text-primary: #ffffff;
+  --text-dark: #111827;
+  --text-secondary: #A0A0AB;
+  --success: #22c55e;
+  --error: #ef4444;
+  --header-height: 50px;
 }
 
 @theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
-}
-
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
+  --color-bg-primary: var(--bg-primary);
+  --color-bg-surface: var(--bg-surface);
+  --color-bg-card: var(--bg-card);
+  --color-bg-card-hover: var(--bg-card-hover);
+  --color-bg-header: var(--bg-header);
+  --color-border: var(--border);
+  --color-border-light: var(--border-light);
+  --color-text-primary: var(--text-primary);
+  --color-text-dark: var(--text-dark);
+  --color-text-secondary: var(--text-secondary);
+  --color-success: var(--success);
+  --color-error: var(--error);
+  --font-display: var(--font-playfair-display);
+  --font-body: var(--font-inter);
 }
 
 body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  background: var(--bg-primary);
+  color: var(--text-primary);
+  font-family: var(--font-body);
+}
+
+/* Page transitions */
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(4px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+main {
+  animation: fadeIn 0.3s ease-out;
+}
+
+/* Shimmer animation for skeleton loading */
+@keyframes shimmer {
+  0% { background-position: -200% 0; }
+  100% { background-position: 200% 0; }
+}
+
+.skeleton-shimmer {
+  background: linear-gradient(
+    90deg,
+    var(--bg-card-hover) 25%,
+    #3a3a44 50%,
+    var(--bg-card-hover) 75%
+  );
+  background-size: 200% 100%;
+  animation: shimmer 1.5s ease-in-out infinite;
 }
