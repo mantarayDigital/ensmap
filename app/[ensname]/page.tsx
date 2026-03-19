@@ -1,10 +1,14 @@
 import Link from 'next/link';
 import { resolveENS } from '@/lib/ens';
+import { normalizeEns } from '@/lib/normalize';
 import { ENSProfileCard } from '@/components/ENSProfile';
+import { DotPattern } from '@/components/ui/dot-pattern';
+import { cn } from '@/lib/utils';
 
 export async function generateMetadata({ params }: { params: Promise<{ ensname: string }> }) {
   const { ensname } = await params;
-  const profile = await resolveENS(decodeURIComponent(ensname));
+  const name = normalizeEns(decodeURIComponent(ensname));
+  const profile = await resolveENS(name);
   return {
     title: profile.exists
       ? `${profile.displayName || ensname} — ENSMap`
@@ -18,7 +22,7 @@ export async function generateMetadata({ params }: { params: Promise<{ ensname: 
 
 export default async function ProfilePage({ params }: { params: Promise<{ ensname: string }> }) {
   const { ensname } = await params;
-  const name = decodeURIComponent(ensname);
+  const name = normalizeEns(decodeURIComponent(ensname));
   const profile = await resolveENS(name);
 
   return (
@@ -44,15 +48,26 @@ export default async function ProfilePage({ params }: { params: Promise<{ ensnam
 
 function NotFound({ name }: { name: string }) {
   return (
-    <div className="flex flex-col items-center justify-center text-center py-20 relative overflow-hidden">
-      <div className="absolute bottom-[-20px] left-1/2 -translate-x-1/2 text-[min(20vw,200px)] font-bold text-bg-card leading-[0.85] tracking-[-0.08em] select-none pointer-events-none">
-        404
-      </div>
-      <div className="relative z-10">
-        <h1 className="font-display text-[32px] font-bold mb-3">Name not found</h1>
-        <p className="text-base text-text-secondary mb-8">
+    <div className="bg-bg-card border border-border rounded-xl p-10 max-sm:p-5 relative overflow-hidden">
+      {/* Dot pattern background */}
+      <DotPattern
+        cr={1}
+        cx={1}
+        cy={1}
+        className={cn(
+          'fill-text-secondary/30',
+          '[mask-image:linear-gradient(to_left,white_30%,transparent_70%)]',
+        )}
+      />
+
+      <div className="relative z-10 flex flex-col items-center text-center py-10">
+        <p className="text-[80px] font-bold text-bg-card-hover leading-none tracking-tight mb-4 select-none">
+          404
+        </p>
+        <h1 className="font-display text-[28px] font-bold mb-3">Name not found</h1>
+        <p className="text-base text-text-secondary mb-8 max-w-[400px]">
           No ENS profile found for{' '}
-          <code className="bg-bg-card px-2 py-0.5 rounded text-[15px] break-all">{name}</code>
+          <code className="bg-bg-primary px-2 py-0.5 rounded text-[15px] break-all">{name}</code>
         </p>
         <Link
           href="/"

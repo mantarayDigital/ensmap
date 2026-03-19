@@ -1,6 +1,8 @@
 import Link from 'next/link';
 import type { ENSProfile } from '@/lib/ens';
 import { AvatarImage } from './AvatarImage';
+import { DotPattern } from '@/components/ui/dot-pattern';
+import { cn } from '@/lib/utils';
 
 function truncateAddress(address: string): string {
   return `${address.slice(0, 6)}...${address.slice(-4)}`;
@@ -101,9 +103,20 @@ export function ENSProfileCard({ profile }: { profile: ENSProfile }) {
   }
 
   return (
-    <div className="bg-bg-card border border-border rounded-xl p-10 max-sm:p-5 transition-colors hover:border-text-secondary">
+    <div className="bg-bg-card border border-border rounded-xl p-10 max-sm:p-5 transition-colors hover:border-text-secondary relative overflow-hidden">
+      {/* Dot pattern background */}
+      <DotPattern
+        cr={1}
+        cx={1}
+        cy={1}
+        className={cn(
+          'fill-text-secondary/30',
+          '[mask-image:linear-gradient(to_left,white_30%,transparent_70%)]',
+        )}
+      />
+
       {/* Top: Avatar + Info */}
-      <div className="flex items-start gap-6 mb-7 max-sm:flex-col max-sm:items-center max-sm:text-center">
+      <div className="relative z-10 flex items-start gap-6 mb-7 max-sm:flex-col max-sm:items-center max-sm:text-center">
         {profile.avatar ? (
           <AvatarImage src={profile.avatar} alt={`${profile.name} avatar`} fallbackName={profile.name} />
         ) : (
@@ -122,19 +135,19 @@ export function ENSProfileCard({ profile }: { profile: ENSProfile }) {
 
       {/* Socials */}
       {socials.length > 0 && (
-        <>
+        <div className="relative z-10">
           <div className="h-px bg-border my-6" />
           <div className="grid grid-cols-2 gap-3 gap-x-6 max-sm:grid-cols-1">
             {socials.map((s) => (
               <SocialItem key={s.label} {...s} />
             ))}
           </div>
-        </>
+        </div>
       )}
 
       {/* Wallet */}
       {profile.address && (
-        <>
+        <div className="relative z-10">
           <div className="h-px bg-border my-6" />
           <div>
             <p className="text-xs uppercase tracking-wide text-text-secondary font-semibold mb-2">
@@ -158,13 +171,13 @@ export function ENSProfileCard({ profile }: { profile: ENSProfile }) {
               </a>
             </div>
           </div>
-        </>
+        </div>
       )}
 
       {/* Graph CTA */}
       <Link
         href="/graph"
-        className="inline-flex items-center gap-2 mt-7 px-6 py-3 bg-text-primary text-bg-primary rounded-lg text-sm font-semibold hover:bg-gray-300 transition-colors"
+        className="relative z-10 inline-flex items-center gap-2 mt-7 px-6 py-3 bg-text-primary text-bg-primary rounded-lg text-sm font-semibold hover:bg-gray-300 transition-colors"
       >
         View in Graph
         <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>

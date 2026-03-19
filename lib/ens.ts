@@ -1,4 +1,5 @@
 import { ethers } from 'ethers';
+import { unstable_cache } from 'next/cache';
 
 const provider = new ethers.JsonRpcProvider('https://ethereum-rpc.publicnode.com');
 
@@ -17,7 +18,7 @@ export interface ENSProfile {
   exists: boolean;
 }
 
-export async function resolveENS(ensName: string): Promise<ENSProfile> {
+async function fetchENS(ensName: string): Promise<ENSProfile> {
   const empty: ENSProfile = {
     name: ensName,
     address: null,
@@ -74,6 +75,16 @@ export async function resolveENS(ensName: string): Promise<ENSProfile> {
     return empty;
   }
 }
+
+/**
+ * Cached ENS resolution — revalidates every hour.
+ * Uses Next.js unstable_cache for server-side caching.
+ */
+export const resolveENS = unstable_cache(
+  fetchENS,
+  ['ens-profile'],
+  { revalidate: 3600 },
+);
 
 function resolveAvatarUrl(avatar: string | null): string | null {
   if (!avatar) return null;

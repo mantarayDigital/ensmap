@@ -3,6 +3,7 @@
 import { useState } from 'react';
 import { useRouter } from 'next/navigation';
 import Link from 'next/link';
+import { normalizeEns } from '@/lib/normalize';
 
 const EXAMPLES = ['vitalik.eth', 'balajis.eth', 'cdixon.eth', 'nick.eth'];
 
@@ -12,7 +13,7 @@ export default function Home() {
 
   const handleSubmit = (e: React.FormEvent) => {
     e.preventDefault();
-    const name = query.trim();
+    const name = normalizeEns(query);
     if (name) {
       router.push(`/${encodeURIComponent(name)}`);
     }
