@@ -733,14 +733,14 @@ export function SocialGraph() {
       const de = dragEdgeRef.current;
       if (de) {
         const target = hovNodeRef.current, validTarget = target && target !== de.from;
-        ctx.strokeStyle = validTarget ? 'rgba(99,102,241,0.3)' : 'rgba(255,255,255,0.1)'; ctx.lineWidth = 4;
+        ctx.strokeStyle = validTarget ? 'rgba(160,160,171,0.3)' : 'rgba(255,255,255,0.1)'; ctx.lineWidth = 4;
         ctx.beginPath(); ctx.moveTo(de.from.x, de.from.y); ctx.lineTo(de.mx, de.my); ctx.stroke();
-        ctx.strokeStyle = validTarget ? '#6366f1' : 'rgba(255,255,255,0.4)'; ctx.lineWidth = 1.5;
+        ctx.strokeStyle = validTarget ? '#A0A0AB' : 'rgba(255,255,255,0.4)'; ctx.lineWidth = 1.5;
         ctx.setLineDash([6, 4]);
         ctx.beginPath(); ctx.moveTo(de.from.x, de.from.y); ctx.lineTo(de.mx, de.my); ctx.stroke();
         ctx.setLineDash([]);
         const angle = Math.atan2(de.my - de.from.y, de.mx - de.from.x);
-        ctx.fillStyle = validTarget ? '#6366f1' : 'rgba(255,255,255,0.4)';
+        ctx.fillStyle = validTarget ? '#A0A0AB' : 'rgba(255,255,255,0.4)';
         ctx.beginPath(); ctx.moveTo(de.mx, de.my);
         ctx.lineTo(de.mx - 10 * Math.cos(angle - 0.4), de.my - 10 * Math.sin(angle - 0.4));
         ctx.lineTo(de.mx - 10 * Math.cos(angle + 0.4), de.my - 10 * Math.sin(angle + 0.4));
@@ -768,7 +768,7 @@ export function SocialGraph() {
 
         const nr = r * (isHov || isSel || isDragTarget ? 1.22 : isRel ? 1.08 : 1);
         ctx.fillStyle = isSel ? '#fff' : isHov ? '#e5e7eb' : isDragTarget ? '#312e81' : isRel ? '#27272a' : '#1a1a25';
-        ctx.strokeStyle = isSel || isHov ? '#fff' : isDragTarget ? '#6366f1' : isRel ? '#A0A0AB' : '#3F3F46';
+        ctx.strokeStyle = isSel || isHov ? '#fff' : isDragTarget ? '#A0A0AB' : isRel ? '#A0A0AB' : '#3F3F46';
         ctx.lineWidth = isSel || isDragTarget ? 2 : 1;
         ctx.beginPath(); ctx.arc(n.x, n.y, nr, 0, Math.PI * 2); ctx.fill(); ctx.stroke();
 
